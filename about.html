@@ -1,0 +1,21 @@
+// Set year in footer
+document.addEventListener("DOMContentLoaded", () => {
+  const y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+
+  // Highlight active menu link based on file name
+  const path = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".menu a").forEach(a => {
+    const href = a.getAttribute("href");
+    if (href === path) a.classList.add("active");
+  });
+});
+
+// Demo form handler (no backend)
+function handleSubmit(e){
+  e.preventDefault();
+  const msg = document.getElementById("formMsg");
+  if (msg) msg.textContent = "Thanks! Your inquiry has been recorded (demo). Connect this form to email/CRM for real submissions.";
+  e.target.reset();
+  return false;
+}
